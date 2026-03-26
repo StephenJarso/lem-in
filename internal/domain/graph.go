@@ -1,4 +1,5 @@
 package domain
+
 type Graph struct {
 	Rooms map[string]*Room
 	Start *Room
@@ -44,5 +45,25 @@ func (g *Graph) AddLink(a, b string) error {
 	roomA.Links = append(roomA.Links, roomB)
 	roomB.Links = append(roomB.Links, roomA)
 
+	return nil
+}
+
+//Set start
+func (g *Graph) SetStart(name string) error {
+	room, ok := g.Rooms[name]
+	if !ok {
+		return fmt.Errorf("start room not found")
+	}
+	g.Start = room
+	return nil
+}
+
+//set end
+func (g *Graph) SetEnd(name string) error {
+	room, ok := g.Rooms[name]
+	if !ok {
+		return fmt.Errorf("end room not found")
+	}
+	g.End = room
 	return nil
 }
