@@ -8,7 +8,7 @@ func findShortestPath(start, end string, links map[string] []string) []string {
 	for len(queue) > 0 {
 		//pop the first path of the queue
 		path := queue[0]
-		queue := queue[1:]
+		queue := queue[1:] //help the bfs to avoid processing already processed rooms
 
 		currentRoom := path[len(path)-1]
 
@@ -19,10 +19,12 @@ func findShortestPath(start, end string, links map[string] []string) []string {
 
 		//checking all neighbors
 		for _, neighbor := range  links[currentRoom] {
-			if visited[neighbor] {
+			if !visited[neighbor] {
 				visited[neighbor] = true
-				newPath := append([]string{}, path...)
+				newPath := make([]string, len(path))
+				copy(newPath, path)
 				newPath = append(newPath, neighbor)
+				
 				queue = append(queue, newPath)
 			}
 		}
