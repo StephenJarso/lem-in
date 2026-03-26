@@ -28,5 +28,21 @@ func (g *Graph) AddRoom(name string, x, y int) error {
 	return nil
 }
 
-// AddLink
+// Add Link
+func (g *Graph) AddLink(a, b string) error {
+	roomA, okA := g.Rooms[a]
+	roomB, okB := g.Rooms[b]
 
+	if !okA || !okB {
+		return fmt.Errorf("invalid link: %s-%s", a, b)
+	}
+
+	if roomA == roomB {
+		return fmt.Errorf("self link: %s", a)
+	}
+
+	roomA.Links = append(roomA.Links, roomB)
+	roomB.Links = append(roomB.Links, roomA)
+
+	return nil
+}
