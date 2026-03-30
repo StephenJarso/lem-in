@@ -24,3 +24,18 @@ func ValidateGraph(g domain.Graph, ants int) error {
 	}
 return nil
 }
+
+//ensure no duplicates 
+func ValidateCoordinates(g domain.Graph) error {
+	pos := make(map[string]bool)
+
+	for _, r := range g.Rooms {
+	    key := fmt.Sprintf("%d,%d", r.X, r.Y)
+
+		if pos[key] {
+			return fmt.Errorf("Error: Duplicate coordinates")
+		}
+		pos[key] = true
+	}
+	return nil
+}
