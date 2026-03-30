@@ -1,14 +1,15 @@
 // alfonce responsibilty
 /*READ file
-*/
+ */
 package parser
 
 import (
-	"os"
 	"bufio"
 	"errors"
 	"fmt"
-    "strconv"
+	"lem-in/internal/domain"
+	"os"
+	"strconv"
 	"strings"
 )
 
@@ -24,5 +25,11 @@ arg := args[0]
 	}
 
 	return arg, nil
+}
+
+//determine start and end
+
+func FillNest(filename string) (*domain.Graph,error) {
+
 }
 
