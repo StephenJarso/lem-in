@@ -1,7 +1,7 @@
 package solver
 //solve to find the paths from start to end using breadth first search
 
-func findShortestPath(start, end string, links map[string] []string) []string {
+func FindShortestPath(start, end string, links map[string][]string, used map[string]bool) []string {
 	queue := [][]string{{start}}
 	visited := map[string]bool {start:true}
 
@@ -19,7 +19,7 @@ func findShortestPath(start, end string, links map[string] []string) []string {
 
 		//checking all neighbors
 		for _, neighbor := range  links[currentRoom] {
-			if !visited[neighbor] {
+			if !visited[neighbor] && (!used[neighbor]) || neighbor == end {
 				visited[neighbor] = true
 				newPath := make([]string, len(path))
 				copy(newPath, path)
