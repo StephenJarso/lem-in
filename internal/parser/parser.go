@@ -28,11 +28,12 @@ func GetFiles(args []string) (string, error) {
 }
 
 // determine start and end
-func FillNest(filename string) (domain.Graph, error) {
+func FillNest(filename string) (domain.Graph, []domain.Ant, error) {
 	var graph domain.Graph
+	var ants []domain.Ant
 	file, err := os.Open(filename)
 	if err != nil {
-		return graph, errors.New("error from start")
+		return graph, ants, errors.New("error from start")
 	}
 	defer file.Close()
 
@@ -52,10 +53,10 @@ func FillNest(filename string) (domain.Graph, error) {
 	}
 
 	fmt.Println()
-	graph, err := Parse(res)
-	return graph, err
+	graph, ants,err := Parse(res)
+	return graph,nil, err
 }
 
-func Parse(filename string) (domain.Graph, []domain.Ant,) {
-	
+func Parse(filename string) (domain.Graph, []domain.Ant,error) {
+
 }
