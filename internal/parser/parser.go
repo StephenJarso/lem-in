@@ -7,19 +7,19 @@ import (
 	"bufio"
 	"errors"
 	"fmt"
-	"lem-in/internal/domain"
 	"os"
-	"strconv"
 	"strings"
+
+	"lem-in/internal/domain"
 )
 
-//get txt file name
+// get txt file name
 func GetFiles(args []string) (string, error) {
-if len(args) != 1 {
-	return "", errors.New("Invalid input")
-}
+	if len(args) != 1 {
+		return "", errors.New("Invalid input")
+	}
 
-arg := args[0]
+	arg := args[0]
 	if !strings.HasSuffix(arg, ".txt") {
 		return "", errors.New("Input file must end with .txt")
 	}
@@ -27,9 +27,31 @@ arg := args[0]
 	return arg, nil
 }
 
-//determine start and end
+// determine start and end
+func FillNest(filename string) (*domain.Graph, error) {
+	var graph *domain.Graph
+	file, err := os.Open(filename)
+	if err != nil {
+		return graph, errors.New("error from start")
+	}
+	defer file.Close()
 
-func FillNest(filename string) (*domain.Graph,error) {
+	res := []string{} // create container for storing info recieved from scanned file
+	scanner := bufio.NewScanner(file)
+	for scanner.Scan() {
+		line := strings.TrimSpace(scanner.Text())
+		// fmt.Println(line)
+		if len(line) == 0 {
+			continue
+		}
 
+		if strings.HasPrefix(line, "#") && !strings.HasSuffix(line, "##") {
+			continue
+		}
+		res = append(res, line)
+	}
+
+	fmt.Println()
+	graph, err := Parse(res)
+	return graph, err
 }
-
