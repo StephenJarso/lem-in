@@ -17,12 +17,12 @@ import (
 // get txt file name
 func GetFiles(args []string) (string, error) {
 	if len(args) != 1 {
-		return "", errors.New("Invalid input")
+		return "", errors.New("invalid input")
 	}
 
 	arg := args[0]
 	if !strings.HasSuffix(arg, ".txt") {
-		return "", errors.New("Input file must end with .txt")
+		return "", errors.New("input file must end with .txt")
 	}
 
 	return arg, nil
@@ -172,7 +172,7 @@ func GetAnts(res []string) (int, error){
 		if i == 0 {
            count, err := strconv.Atoi(arg)
 		   if err != nil {
-			return 0, errors.New("Invalid count")
+			return 0, errors.New("invalid count")
 		   }
 			return count, nil
 		}
