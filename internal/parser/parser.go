@@ -53,7 +53,7 @@ func FillNest(filename string) (domain.Graph, []domain.Ant, error) {
 		res = append(res, line)
 	}
 
-	graph, ants,err := Parse(res)
+	graph, ants,err = Parse(res)
 	return graph,ants, err
 }
 
