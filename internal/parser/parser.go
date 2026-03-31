@@ -85,3 +85,22 @@ func GetAnts(res []string) (int, error){
 	}
 	return 0, errors.New("no ants found")
 }
+
+//find the number of rooms
+func GetRoom(room []string) (string, error) {
+	if len(room) != 3 {
+		return "", errors.New("not a room")
+	}
+
+	_,err :=strconv.Atoi(room[1])
+	if err != nil {
+		return "", errors.New("not a room")
+	}
+
+	_,err = strconv.Atoi(room[2])
+	if err != nil {
+      return "", errors.New("not a room")
+	}
+
+	return room[0], nil
+}
