@@ -68,3 +68,7 @@ graph := domain.Graph{
 	return graph,ants,errors.New("")
  }
 }
+
+func GetAnts(res []string) int{
+	
+}
