@@ -8,19 +8,19 @@ import (
 //validate graph
 func ValidateGraph(g *domain.Graph, ants int) error {
 	if ants <= 0 {
-		return fmt.Errorf("Error: Invalid number of ants")
+		return fmt.Errorf("error: Invalid number of ants")
 	}
 
 	if g.Start == nil {
-		return fmt.Errorf("Error: No start room")
+		return fmt.Errorf("error: no start room")
 	}
 
 	if g.End == nil {
-		return fmt.Errorf("Error: No end room")
+		return fmt.Errorf("error: No end room")
 	}
 
 	if len(g.Rooms) == 0 {
-		return fmt.Errorf("Error: No rooms")
+		return fmt.Errorf("error: No rooms")
 	}
 return nil
 }
@@ -33,7 +33,7 @@ func ValidateCoordinates(g *domain.Graph) error {
 	    key := fmt.Sprintf("%d,%d", r.X, r.Y)
 
 		if pos[key] {
-			return fmt.Errorf("Error: Duplicate coordinates")
+			return fmt.Errorf("error: Duplicate coordinates")
 		}
 		pos[key] = true
 	}
