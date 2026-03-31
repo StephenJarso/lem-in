@@ -46,7 +46,7 @@ func FillNest(filename string) (domain.Graph, []domain.Ant, error) {
 			continue
 		}
 
-		if strings.HasPrefix(line, "#") && !strings.HasSuffix(line, "##") {
+		if strings.HasPrefix(line, "#") && !strings.HasPrefix(line, "##") {
 			continue
 		}
 		res = append(res, line)
@@ -54,9 +54,17 @@ func FillNest(filename string) (domain.Graph, []domain.Ant, error) {
 
 	fmt.Println()
 	graph, ants,err := Parse(res)
-	return graph,nil, err
+	return graph,ants, err
 }
 
-func Parse(filename string) (domain.Graph, []domain.Ant,error) {
+func Parse(result []string) (domain.Graph, []domain.Ant,error) {
+graph := domain.Graph{
+	Rooms: make(map[string] *domain.Room),
+}
+ var ants []domain.Ant
 
+ antCount, err := GetAnts(result)
+ if err != nil {
+	return graph,ants,errors.New("")
+ }
 }
