@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"strconv"
 
 	"lem-in/internal/domain"
 )
@@ -66,9 +67,21 @@ graph := domain.Graph{
  antCount, err := GetAnts(result)
  if err != nil {
 	return graph,ants,errors.New("")
+
  }
 }
 
-func GetAnts(res []string) int{
-	
+func GetAnts(res []string) (int, error){
+	for _, arg := range res {
+		a := strings.Fields(arg)
+		if len(a) == 1 {
+           count, err := strconv.Atoi(arg)
+		   if err != nil {
+			continue
+		   }else {
+			return count, nil
+		   }
+		}
+	}
+	return 0, errors.New("no ants found")
 }
