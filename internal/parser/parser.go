@@ -125,6 +125,7 @@ graph := domain.Graph{
 
 		if err1 != nil || err2 != nil {
 			continue
+			//TODO: implement the error
 		}
 
 		//checker to avoid overwriting existing rooms
@@ -179,31 +180,31 @@ func GetAnts(res []string) (int, error){
 	}
 	return 0, errors.New("no ants found")
 }
-
+//TODO: WHERE IS GET ROOMS USED?
 //find the number of rooms
-func GetRoom(room []string) (string, error) {
-	if len(room) != 3 {
-		return "", errors.New("not a room")
-	}
+// func GetRoom(room []string) (string, error) {
+// 	if len(room) != 3 {
+// 		return "", errors.New("not a room")
+// 	}
 
-	_,err :=strconv.Atoi(room[1])
-	if err != nil {
-		return "", errors.New("not a room")
-	}
+// 	_,err :=strconv.Atoi(room[1])
+// 	if err != nil {
+// 		return "", errors.New("not a room")
+// 	}
 
-	_,err = strconv.Atoi(room[2])
-	if err != nil {
-      return "", errors.New("not a room")
-	}
+// 	_,err = strconv.Atoi(room[2])
+// 	if err != nil {
+//       return "", errors.New("not a room")
+// 	}
 
-	return room[0], nil
-}
+// 	return room[0], nil
+// }
 
 
-func GetPath(path string) ([2]string, error) {
-	t := strings.Split(path, "-")
-	if len(t) != 2 { // Check the length of the split result, not the original string
-      return [2]string{}, errors.New("not a path")
-	}
-	return [2]string{t[0], t[1]}, nil
-}
+// func GetPath(path string) ([2]string, error) {
+// 	t := strings.Split(path, "-")
+// 	if len(t) != 2 { // Check the length of the split result, not the original string
+//       return [2]string{}, errors.New("not a path")
+// 	}
+// 	return [2]string{t[0], t[1]}, nil
+// }
