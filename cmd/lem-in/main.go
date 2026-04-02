@@ -4,6 +4,8 @@ import ("fmt"
 "os"
  "lem-in/internal/domain"
  "lem-in/internal/parser"
+ "lem-in/internal/solver"
+ 
 )
 func printGraph(g *domain.Graph)error{
 	fmt.Println("Rooms:")
@@ -27,18 +29,35 @@ func printGraph(g *domain.Graph)error{
 	}
 	return nil
 }
+
+func buildLinksMap(g domain.Graph) map[string][]string {
+    links := make(map[string][]string)
+    for name, room := range g.Rooms {
+        for _, neighbor := range room.Links {
+            links[name] = append(links[name], neighbor.Name)
+        }
+    }
+    return links
+}
 func main() {
 	
 	// g := domain.NewGraph()
 	// g.AddRoom("A", 4,5)
 	// g.AddRoom("B", 3,2)
 	// g.AddRoom("C", 6,5)
-	// g.AddRoom("D", 3,1)
+	// g.AddRoom("D", 	fmt.Println(graph.End.Name)
+
 	// g.AddLink("A", "B")
 	// g.AddLink("B", "D")
 	// g.AddLink("C", "B")
 	// g.AddLink("A", "C")
-	// g.SetStart("A")
+	// g.SetStart("A")	
+	// path := solver.FindShortestPath(graph.Start.Name, graph.End.Name, buildLinksMap(graph), make(map[string]bool))
+	// if path == nil {
+	// 	fmt.Println("No path found")
+	// } else {
+	// 	fmt.Println("Shortest path:", path)
+	// }
 	// g.SetEnd("C")
     // printGraph(g)
 	args := os.Args[1:] // skip program name
@@ -52,8 +71,36 @@ func main() {
 	fmt.Println("File:", fileName)
 	// var ant domain.Ant
 	graph,ant,err:=parser.FillNest(fileName)
-	fmt.Println(graph)
+	if err != nil {
+		fmt.Println("Error:", err)
+		return
+	}
+
+	printGraph(&graph)
+	
+
+	if graph.Start == nil || graph.End == nil {
+		fmt.Println("End room is nil:", graph.Start, graph.End)
+	}	
+
 	fmt.Println(len(ant))
 
+	links := buildLinksMap(graph)
 
-}
+	paths := solver.GetBestPathSet(graph.Start.Name, graph.End.Name, links)
+	if len(paths) == 0 {
+		fmt.Println("No paths found")
+	} else {
+		fmt.Println("Paths:")
+		for _, path := range paths {
+			fmt.Println(" ", path)
+		}
+	}
+
+
+	antDistribution := solver.DistributedAnts(len(ant), paths)
+	fmt.Println("Ant distribution:")
+	for i, info := range antDistribution {
+		fmt.Printf("Path %d: %v, Ants: %d\n", i+1, info.Steps, info.AntCount)
+ 	}
+}	
