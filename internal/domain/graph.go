@@ -1,6 +1,9 @@
 package domain
 
-import "fmt"
+import (
+	"sort"
+	"fmt"
+)
 
 type Graph struct {
 	Rooms map[string]*Room
@@ -68,4 +71,24 @@ func (g *Graph) SetEnd(name string) error {
 	}
 	g.End = room
 	return nil
+}
+
+func (g Graph) String() string {
+	start := "<nil>"
+	end := "<nil>"
+
+	if g.Start != nil {
+		start = g.Start.Name
+	}
+	if g.End != nil {
+		end = g.End.Name
+	}
+
+	roomNames := make([]string, 0, len(g.Rooms))
+	for name := range g.Rooms {
+		roomNames = append(roomNames, name)
+	}
+	sort.Strings(roomNames)
+
+	return fmt.Sprintf("Graph{Start:%s, End:%s, Rooms:%v}", start, end, roomNames)
 }
