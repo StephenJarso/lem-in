@@ -2,7 +2,7 @@ package domain
 
 import "fmt"
 
-type Graph struct {
+type Graph struct { //stored as a set of rooms struct
 	Rooms map[string]*Room
 	Start *Room
 	End   *Room
