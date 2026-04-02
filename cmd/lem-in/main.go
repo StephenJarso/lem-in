@@ -52,7 +52,7 @@ func main() {
 	fmt.Println("File:", fileName)
 	// var ant domain.Ant
 	graph,ant,err:=parser.FillNest(fileName)
-	fmt.Println(graph.End.Name)
+	fmt.Println(graph)
 	fmt.Println(len(ant))
 
 
