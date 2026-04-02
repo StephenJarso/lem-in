@@ -1,0 +1,31 @@
+.
+├── architecture.md
+├── cmd
+│   └── lem-in
+│       └── main.go
+├── go.mod
+├── internal
+│   ├── app
+│   │   └── app.go
+│   ├── domain
+│   │   ├── ant.go
+│   │   ├── graph.go
+│   │   └── room.go
+│   ├── errors
+│   │   └── errors.go
+│   ├── output
+│   │   └── printer.go
+│   ├── parser
+│   │   ├── parser.go
+│   │   └── validation.go
+│   ├── simulation
+│   │   ├── engine.go
+│   │   └── scheduler.go
+│   └── solver
+│       ├── bfs.go
+│       ├── optimizer.go
+│       └── paths.go
+├── README.md
+└── tree.txt
+
+11 directories, 18 files
