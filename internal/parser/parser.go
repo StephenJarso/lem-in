@@ -180,11 +180,3 @@ func GetAnts(res []string) (int, error) {
 	}
 	return 0, errors.New("no ants found")
 }
-
-func GetPath(path string) ([2]string, error) {
-	t := strings.Split(path, "-")
-	if len(t) != 2 { // Check the length of the split result, not the original string
-		return [2]string{}, errors.New("not a path")
-	}
-	return [2]string{t[0], t[1]}, nil
-}
