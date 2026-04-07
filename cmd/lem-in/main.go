@@ -89,7 +89,7 @@ func main() {
 
 	links := buildLinksMap(graph)
 
-	paths := solver.GetBestPathSet(graph.Start.Name, graph.End.Name, links)
+	paths := solver.GetBestPathSet(len(ant), graph.Start.Name, graph.End.Name, links)
 	// if len(paths) == 0 {
 	// 	fmt.Println("No paths found")
 	// } else {
