@@ -125,7 +125,7 @@ func Parse(result []string) (domain.Graph, []domain.Ant, error) {
 			y, err2 := strconv.Atoi(fields[2])
 
 			if err1 != nil || err2 != nil {
-				continue
+				return graph, ants, errors.New("invalid coordinates; must be integers")
 			}
 
 			// checker to avoid overwriting existing rooms
