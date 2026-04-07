@@ -79,7 +79,7 @@ func main() {
 		return
 	}
 
-	// printGraph(&graph)
+	 printGraph(&graph)
 
 	// if graph.Start == nil || graph.End == nil {
 	// 	fmt.Println("End room is nil:", graph.Start, graph.End)
@@ -98,7 +98,10 @@ func main() {
 	// 		fmt.Println(" ", path)
 	// 	}
 	// }
-
+if len(ant) == 0 {
+	fmt.Println("Error: invalid data format")
+	return
+}
 	antDistribution := solver.DistributedAnts(len(ant), paths)
 	simAnts := simulation.BuildAntsFromDistribution(
 		antDistribution,

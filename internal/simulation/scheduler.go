@@ -8,28 +8,50 @@ func BuildAntsFromDistribution(
 	distribution []solver.PathInfo,
 	rooms map[string]*domain.Room,
 ) []*Ant {
+
+	type pathState struct {
+		path      []*domain.Room
+		remaining int
+	}
+
+	// Prepare path states
+	paths := []pathState{}
+	for _, p := range distribution {
+		if p.AntCount == 0 {
+			continue
+		}
+		path := []*domain.Room{}
+		for _, name := range p.Steps {
+			path = append(path, rooms[name])
+		}
+		paths = append(paths, pathState{
+			path:      path,
+			remaining: p.AntCount,
+		})
+	}
+
 	ants := []*Ant{}
 	antID := 1
 
-	for _, p := range distribution {
-		// convert room names to room pointers
-		path := []*domain.Room{}
-		for _, name := range p.Steps {
-			room, ok := rooms[name]
-			if !ok {
-				panic("invalid room in path: " + name)
+	// Round-robin assignment
+	for {
+		assigned := false
+
+		for i := 0; i < len(paths); i++ {
+			if paths[i].remaining > 0 {
+				ants = append(ants, &Ant{
+					ID:       antID,
+					Path:     paths[i].path,
+					Position: 0,
+				})
+				antID++
+				paths[i].remaining--
+				assigned = true
 			}
-			path = append(path, room)
 		}
 
-		// create ants for this path
-		for i := 0; i < p.AntCount; i++ {
-			ants = append(ants, &Ant{
-				ID:       antID,
-				Path:     path,
-				Position: 0,
-			})
-			antID++
+		if !assigned {
+			break
 		}
 	}
 

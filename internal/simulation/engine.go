@@ -21,6 +21,14 @@ type Simulation struct {
 	RoomOccupied map[string]*Ant
 	EndRoom      *domain.Room
 }
+func (s *Simulation) canLeaveStart(ant *Ant) bool {
+	for _, other := range s.Ants {
+		if other.ID < ant.ID && other.Position == 0 {
+			return false
+		}
+	}
+	return true
+}
 
 // NewSimulation initializes a Simulation with given ants and end room
 func NewSimulation(ants []*Ant, endRoom *domain.Room) *Simulation {
@@ -35,49 +43,50 @@ func NewSimulation(ants []*Ant, endRoom *domain.Room) *Simulation {
 func (s *Simulation) Run() {
 	totalAnts := len(s.Ants)
 	finished := 0
-	turn := 0
 
 	for finished < totalAnts {
 		turnMoves := []string{}
 
 		for _, ant := range s.Ants {
+			// Already finished
 			if ant.Position == len(ant.Path)-1 {
-				// Ant already at end
 				continue
 			}
 
-			nextPos := ant.Position + 1
-			nextRoom := ant.Path[nextPos]
+			// Enforce strict release order from start
+			if ant.Position == 0 && !s.canLeaveStart(ant) {
+				continue
+			}
 
-			// Check if next room is free, or is end room
-			_, occupied := s.RoomOccupied[nextRoom.Name]
-			if !occupied || nextRoom == s.EndRoom {
-				// Free current room if not start
-				if ant.Position > 0 {
-					currRoom := ant.Path[ant.Position]
-					delete(s.RoomOccupied, currRoom.Name)
-				}
+			nextRoom := ant.Path[ant.Position+1]
 
-				// Occupy next room if not end
-				if nextRoom != s.EndRoom {
-					s.RoomOccupied[nextRoom.Name] = ant
-				}
+			// Room occupancy check (end is always allowed)
+			if _, occupied := s.RoomOccupied[nextRoom.Name]; occupied && nextRoom != s.EndRoom {
+				continue
+			}
 
-				// Move ant
-				ant.Position = nextPos
-				turnMoves = append(turnMoves, fmt.Sprintf("L%d-%s", ant.ID, nextRoom.Name))
+			// Free current room (except start)
+			if ant.Position > 0 {
+				curr := ant.Path[ant.Position]
+				delete(s.RoomOccupied, curr.Name)
+			}
 
-				// Check if ant reached end
-				if nextRoom == s.EndRoom {
-					finished++
-				}
+			// Occupy next room (except end)
+			if nextRoom != s.EndRoom {
+				s.RoomOccupied[nextRoom.Name] = ant
+			}
+
+			// Move ant
+			ant.Position++
+			turnMoves = append(turnMoves, fmt.Sprintf("L%d-%s", ant.ID, nextRoom.Name))
+
+			if nextRoom == s.EndRoom {
+				finished++
 			}
 		}
 
-		// Print all moves of this turn
 		if len(turnMoves) > 0 {
 			fmt.Println(strings.Join(turnMoves, " "))
 		}
-		turn++
 	}
 }
