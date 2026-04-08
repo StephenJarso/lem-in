@@ -69,7 +69,7 @@ func Parse(result []string) (domain.Graph, []domain.Ant, error) {
 	if err != nil {
 		return graph, ants, errors.New("failed to get ants")
 	}
-if antCount <= 0 {
+	if antCount <= 0 {
 		return graph, ants, errors.New("invalid data format")
 	}
 	// create ants
@@ -98,9 +98,12 @@ if antCount <= 0 {
 			}
 
 			name := fields[0]
-			x, _ := strconv.Atoi(fields[1])
-			y, _ := strconv.Atoi(fields[2])
+			x, err1 := strconv.Atoi(fields[1])
+			y, err2 := strconv.Atoi(fields[2])
 
+			if err1 != nil || err2 != nil {
+				return graph, ants, errors.New("invalid coordinates; must be integers")
+			}
 			room := &domain.Room{
 				Name: name,
 				X:    x,
