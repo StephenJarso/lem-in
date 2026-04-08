@@ -39,7 +39,7 @@ func FillNest(filename string) (domain.Graph, []domain.Ant, error) {
 	}
 	defer file.Close()
 
-	res := []string{} // create container for storing info recieved from scanned file
+	res := []string{} // create container for storing info received from scanned file
 	scanner := bufio.NewScanner(file)
 	for scanner.Scan() {
 		line := strings.TrimSpace(scanner.Text())
