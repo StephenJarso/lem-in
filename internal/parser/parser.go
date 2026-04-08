@@ -69,7 +69,9 @@ func Parse(result []string) (domain.Graph, []domain.Ant, error) {
 	if err != nil {
 		return graph, ants, errors.New("failed to get ants")
 	}
-
+if antCount <= 0 {
+		return graph, ants, errors.New("invalid data format")
+	}
 	// create ants
 	for i := 1; i <= antCount; i++ {
 		ants = append(ants, domain.Ant{
@@ -147,12 +149,19 @@ func Parse(result []string) (domain.Graph, []domain.Ant, error) {
 
 			a, okA := graph.Rooms[aName]
 			b, okB := graph.Rooms[bName]
+			seenLinks := make(map[string]bool)
 
+			if seenLinks[aName] || seenLinks[bName] {
+				return graph, ants, errors.New("invalid data format")
+			}
+			seenLinks[aName] = true
 			// only link if both rooms exist
 			if !okA || !okB {
-				continue
+				return graph, ants, errors.New("invalid data format")
 			}
-
+			if aName == bName {
+				return graph, ants, errors.New("invalid data format")
+			}
 			// bidirectional linking
 			a.Links = append(a.Links, b)
 			b.Links = append(b.Links, a)
